@@ -10,7 +10,7 @@
 
 `parse_record()` зберігає початкову помилку через `raise ... from exc`. `export_rooms()` пише JSON поступово. `atomic_output()` замінює файл після завершення запису й прибирає тимчасовий файл.
 
-## Запуск із кореня репозиторію
+## Запуск із папки лабораторної
 
 `python -m hotel_booking.exchange examples/rooms.csv rooms.json examples/config.yaml --log import.log`
 

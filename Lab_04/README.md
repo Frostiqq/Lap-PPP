@@ -10,8 +10,11 @@
 
 `StandardRoom` використовує базовий тариф. `Suite` перевизначає `nightly_rate()` із націнкою 20%. `ReservationService` отримує `Repository[Booking]`, `PaymentGateway` і `Notifier` через конструктор. У разі помилки запису сервіс викликає повернення платежу.
 
-## Запуск із кореня репозиторію
+## Запуск із папки лабораторної
 
-`python -m mypy src`
+```powershell
+python -m hotel_booking.main --demo
+python -m mypy src
+```
 
-[Діаграма класів і команда експерименту](../examples/class_diagram.md).
+[Діаграма класів і команда експерименту](examples/class_diagram.md).

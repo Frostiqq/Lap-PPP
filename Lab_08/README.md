@@ -10,8 +10,19 @@
 
 FastAPI валідує дати та дані гостя. HTTPX використовує спільний клієнт. `TaskGroup` керує задачами, `gather` повертає їх результати, а `Semaphore` обмежує кількість одночасних запитів. Тимчасові помилки повторюються із затримкою.
 
-## Запуск із кореня репозиторію
+## Запуск із папки лабораторної
 
-`python -m uvicorn hotel_booking.api:app`
+```powershell
+python -m alembic upgrade head
+python -m hotel_booking.seed
+python -m uvicorn hotel_booking.api:app
+```
 
-Інструкція заповнення БД і список маршрутів є в [README](../README.md#лабораторні-78). Swagger UI відкривається за адресою http://127.0.0.1:8000/docs.
+Маршрути доступні в [Swagger UI](http://127.0.0.1:8000/docs). Для пошуку вільних номерів передай `check_in` та `check_out` у форматі YYYY-MM-DD.
+
+У другому терміналі запусти паралельну перевірку двох періодів або тести API.
+
+```powershell
+python -m hotel_booking.async_client --period 2027-01-10 2027-01-13 --period 2027-01-11 2027-01-14
+python -m pytest tests/test_api.py -v
+```

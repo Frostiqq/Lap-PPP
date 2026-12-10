@@ -5,14 +5,42 @@ on: [push, pull_request]
 jobs:
   check:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lab: [Lab_01, Lab_02, Lab_03, Lab_04, Lab_05, Lab_06, Lab_07, Lab_08]
+    defaults:
+      run:
+        working-directory: ${{ matrix.lab }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python -m pip install -e ".[dev]"
-      - run: python -m pytest --cov=hotel_booking --cov-branch --cov-report=term-missing
-      - run: python -m alembic upgrade head
-      - run: python -m alembic downgrade 0001
-      - run: python -m alembic upgrade head
-      - run: python -m hotel_booking.seed
+      - if: contains(fromJSON('["Lab_01","Lab_02","Lab_03"]'), matrix.lab)
+        run: python -m pip install -e .
+      - if: ${{ !contains(fromJSON('["Lab_01","Lab_02","Lab_03"]'), matrix.lab) }}
+        run: python -m pip install -e ".[dev]"
+      - if: matrix.lab == 'Lab_01'
+        run: printf '1\n2\n101\n3\n101\n5\n0\n' | python -m hotel_booking.main
+      - if: matrix.lab == 'Lab_02'
+        run: python -m hotel_booking.analytics
+      - if: matrix.lab == 'Lab_03'
+        run: |
+          python -m hotel_booking.streaming examples/rooms.csv --first 2
+          python -m hotel_booking.benchmark 1000 --early-rows 1000
+      - if: matrix.lab == 'Lab_04'
+        run: |
+          python -m mypy src
+          python -m hotel_booking.main --demo
+      - if: matrix.lab == 'Lab_05'
+        run: python -m hotel_booking.exchange examples/rooms.csv rooms.json examples/config.yaml
+      - if: contains(fromJSON('["Lab_06","Lab_07","Lab_08"]'), matrix.lab)
+        run: python -m pytest --cov=hotel_booking --cov-branch --cov-report=term-missing
+      - if: matrix.lab == 'Lab_07' || matrix.lab == 'Lab_08'
+        run: |
+          python -m alembic upgrade head
+          python -m alembic downgrade 0001
+          python -m alembic upgrade head
+          python -m hotel_booking.seed
+          python -m hotel_booking.orm_demo

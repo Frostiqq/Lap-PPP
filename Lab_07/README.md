@@ -10,8 +10,13 @@
 
 Таблиця `reservations` посилається на `rooms` і `guests`. Бронювання починається з `BEGIN IMMEDIATE`, після чого репозиторій перевіряє перетин інтервалів і виконує запис. При винятку контекст SQLite робить rollback. Міграція 0002 додає `guest_contact`.
 
-## Запуск із кореня репозиторію
+## Запуск із папки лабораторної
 
-`python -m alembic upgrade head`
+```powershell
+python -m alembic upgrade head
+python -m hotel_booking.seed
+python -m hotel_booking.orm_demo
+python -m pytest tests/test_database.py -v
+```
 
 Тести БД перевіряють CRUD, суміжні періоди, скасування, історію, виручку й конфлікт двох одночасних бронювань.

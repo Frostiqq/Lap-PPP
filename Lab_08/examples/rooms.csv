@@ -1,0 +1,6 @@
+room_number,room_type,price,status,client
+101,standard,950,available,
+102,standard,1050,booked,Олена Коваль
+201,suite,1850,available,
+202,suite,-2,available,
+203,suite,2000,booked,

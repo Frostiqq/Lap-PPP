@@ -10,8 +10,8 @@
 
 `csv_rows()` видає рядки через `yield from`. `read_rooms()` валідує кожний рядок під час споживання. `Batches` формує пакети через `islice`. `summarize()` за один прохід підраховує виручку, бронювання та найдешевший вільний номер.
 
-## Запуск із кореня репозиторію
+## Запуск із папки лабораторної
 
 `python -m hotel_booking.benchmark 10000 100000 500000`
 
-Числові результати збережено в [таблиці вимірювань](../examples/benchmark-results.md).
+Обробку CSV можна перевірити командою `python -m hotel_booking.streaming examples/rooms.csv --first 2`. Числові результати збережено в [таблиці вимірювань](examples/benchmark-results.md).
